@@ -1,0 +1,116 @@
+Index: vue/src/components/Aside.vue
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/vue/src/components/Aside.vue b/vue/src/components/Aside.vue
+--- a/vue/src/components/Aside.vue	
++++ b/vue/src/components/Aside.vue	(date 1756903210337)
+@@ -13,38 +13,57 @@
+     </div>
+ 
+     <el-menu-item index="/">
+-        <i class="el-icon-house"></i>         <!--删掉template用以显示主页图标 -->
+-        <span  slot="title">主页</span>
++      <i class="el-icon-house"></i>         <!--删掉template用以显示主页图标 -->
++      <span  slot="title">主页</span>
+     </el-menu-item>
+ 
+     <el-submenu index="2">
+-
+-      <template slot="title">
+-        <i class="el-icon-menu"></i>
+-        <span slot="title">系统管理</span>
++      <template>
++        <ul>
++          <li v-for="item in menuItems" :key="item.id">
++            <router-link :to="item.path">{{ item.title }}</router-link>
++          </li>
++        </ul>
+       </template>
+-
+-      <el-menu-item index="/user">
+-        <i class="el-icon-s-custom"></i>
+-        <span slot="title">用户管理</span>
+-      </el-menu-item>
+-
+-      <el-menu-item index="/role">
+-        <i class="el-icon-s-custom"></i>
+-        <span slot="title">角色管理</span>
+-      </el-menu-item>
+-
+-      <el-menu-item index="/file">
+-        <i class="el-icon-document"></i>
+-        <span slot="title">文件管理</span>
+-      </el-menu-item>
+-
+-      <el-menu-item index="/menu">
+-        <i class="el-icon-s-custom"></i>
+-        <span slot="title">菜单管理</span>
+-      </el-menu-item>
+-
++      
+     </el-submenu>
++    
++
++
++
++<!--    <el-menu-item index="/">-->
++<!--        <i class="el-icon-house"></i>         &lt;!&ndash;删掉template用以显示主页图标 &ndash;&gt;-->
++<!--        <span  slot="title">主页</span>-->
++<!--    </el-menu-item>-->
++
++<!--    <el-submenu index="2">-->
++
++<!--      <template slot="title">-->
++<!--        <i class="el-icon-menu"></i>-->
++<!--        <span slot="title">系统管理</span>-->
++<!--      </template>-->
++
++<!--      <el-menu-item index="/user">-->
++<!--        <i class="el-icon-s-custom"></i>-->
++<!--        <span slot="title">用户管理</span>-->
++<!--      </el-menu-item>-->
++
++<!--      <el-menu-item index="/role">-->
++<!--        <i class="el-icon-s-custom"></i>-->
++<!--        <span slot="title">角色管理</span>-->
++<!--      </el-menu-item>-->
++
++<!--      <el-menu-item index="/file">-->
++<!--        <i class="el-icon-document"></i>-->
++<!--        <span slot="title">文件管理</span>-->
++<!--      </el-menu-item>-->
++
++<!--      <el-menu-item index="/menu">-->
++<!--        <i class="el-icon-s-custom"></i>-->
++<!--        <span slot="title">菜单管理</span>-->
++<!--      </el-menu-item>-->
++
++<!--    </el-submenu>-->
+ 
+   </el-menu>
+ </template>
+@@ -52,7 +71,22 @@
+ <script>
+ export default {
+   name: "Aside",
++
++  data() {
++    return {
++      menuItems: [
++        { id: 1, title: '主页', path: '/', icon: 'el-icon-house' },
++        { id: 1, title: '用户管理', path: '/user', icon: 'el-icon-s-custom' },
++        { id: 2, title: '角色管理', path: '/role', icon: 'el-icon-s-custom' },
++        { id: 3, title: '文件管理', path: '/file', icon: 'el-icon-document' },
++        { id: 4, title: '菜单管理', path: '/menu', icon: 'el-icon-s-custom' }
++
++      ]
++    }
++  },
++
+   props: {
++    menuItems:[],
+     isCollapse:Boolean,
+     logoTextShow:Boolean
+   },

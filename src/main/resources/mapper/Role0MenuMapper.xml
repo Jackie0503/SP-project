@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.jack.jackspringboot.mapper.Role0MenuMapper">
+
+    <!--配置getPersonById方法，注意该id名称需要跟下面Mapper文件中自定义的方法保持一致-->
+    <select id="getMenuByRoleId" resultType="com.jack.jackspringboot.entity.Role0Menu">
+           SELECT *
+           FROM sys_role0menu
+           WHERE role_id = #{roleId}
+    </select>
+
+
+</mapper>
